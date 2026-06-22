@@ -1,0 +1,56 @@
+.map-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+.info-bubble {
+  padding: 6px;
+  max-width: 250px;
+  font-family: Arial, sans-serif;
+}
+.info-bubble h3 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  color: #1a1a1a;
+}
+.info-bubble .address {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+.info-bubble p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+.info-bubble .obs {
+  font-style: italic;
+  background: #f5f5f5;
+  padding: 6px;
+  border-left: 3px solid #1a1a1a;
+}
+.btn-action {
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 4px;
+  width: 100%;
+  margin-top: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.fab-btn {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 10;
+  cursor: pointer;
+}

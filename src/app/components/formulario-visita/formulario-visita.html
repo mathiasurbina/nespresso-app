@@ -1,0 +1,57 @@
+<div class="form-container">
+  <h2>📋 Registro de Auditoría Técnica</h2>
+  <p class="subtitle">Nespresso Professional Chile</p>
+
+  @if (exito) {
+    <div class="alert alert-success">
+      ¡Visita guardada exitosamente en el sistema! 🎉
+    </div>
+  }
+
+  <form [formGroup]="visitaForm" (ngSubmit)="guardarVisita()">
+    
+    <div class="form-group">
+      <label for="punto_id">Seleccionar Punto de Venta:</label>
+      <select id="punto_id" formControlName="punto_id">
+        <option value="" disabled selected>-- Seleccione un cliente --</option>
+        @for (punto of puntosDeVenta; track punto.id) {
+          <option [value]="punto.id">{{ punto.nombre }} ({{ punto.direccion }})</option>
+        }
+      </select>
+    </div>
+
+    <hr>
+
+    <div class="checklist">
+      <h3>🔧 Evaluación Técnica e Higiene</h3>
+      
+      <label class="check-item">
+        <input type="checkbox" formControlName="limpieza_ok">
+        <span class="label-text">¿Contenedores de cápsulas y bandejas limpias?</span>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" formControlName="lanzas_vapor_ok">
+        <span class="label-text">¿Lanza de vapor / módulo de leche higienizado?</span>
+      </label>
+
+      <label class="check-item alert-check">
+        <input type="checkbox" formControlName="requiere_descaling">
+        <span class="label-text">⚠️ ¿La máquina requiere descalcificación (Descaling)?</span>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="observaciones">Observaciones y Diagnóstico Técnico:</label>
+      <textarea 
+        id="observaciones" 
+        formControlName="observaciones" 
+        rows="4" 
+        placeholder="Escribe aquí detalles sobre el estado del equipamiento o acuerdos con el cliente..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="visitaForm.invalid || enviando">
+      {{ enviando ? 'Guardando en la nube...' : '💾 Guardar Auditoría' }}
+    </button>
+  </form>
+</div>

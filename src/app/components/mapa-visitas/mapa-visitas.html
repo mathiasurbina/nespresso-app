@@ -1,0 +1,40 @@
+<div class="map-wrapper">
+  <google-map 
+    height="100vh" 
+    width="100%" 
+    [center]="center" 
+    [zoom]="zoom"
+    [options]="mapOptions">
+    
+    @for (punto of puntos; track punto.id) {
+      <map-marker
+        #marker="mapMarker"
+        [position]="punto.posicion"
+        [title]="punto.nombre"
+        (mapClick)="abrirDetalles(marker, punto)">
+      </map-marker>
+    }
+
+    <map-info-window>
+      @if (puntoSeleccionado) {
+        <div class="info-bubble">
+          <h3>{{ puntoSeleccionado.nombre }}</h3>
+          <p class="address">📍 {{ puntoSeleccionado.direccion }}</p>
+          <hr>
+          <p><strong>Última Visita:</strong> {{ puntoSeleccionado.ultima_visita || 'Sin registro previo' }}</p>
+          <p><strong>Máquinas:</strong> {{ puntoSeleccionado.maquinas || 'No asignadas' }}</p>
+          <p class="obs"><strong>Obs:</strong> {{ puntoSeleccionado.observaciones || 'Ninguna.' }}</p>
+          
+          <button class="btn-action" (click)="irARegistrarVisita(puntoSeleccionado.id)">
+            📝 Registrar Visita
+          </button>
+        </div>
+      }
+    </map-info-window>
+
+  </google-map>
+
+  <button class="fab-btn" (click)="irARegistrarVisita(0)">
+    ➕ Nueva Visita
+  </button>
+</div>
